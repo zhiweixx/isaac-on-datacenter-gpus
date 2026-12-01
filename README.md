@@ -60,6 +60,12 @@ git rev-parse HEAD
 4. Keep raw diagnostics in a private work directory. Export only a reviewed
    [public validation report](docs/validation.md).
 
+For Slurm and other scheduled environments, read
+[reusing setup across cluster allocations](docs/deployment.md#shared-compute-clusters).
+The workflow is to allocate nodes, check their drivers, mount existing software
+and libraries, restart workers, and resume application checkpoints. Repeated
+allocations do not inherently require repeated full installations.
+
 On the tested x86_64/Hopper installation path, the first phases look like this
 **inside the container**, from a trusted checkout of this repository:
 
@@ -102,6 +108,13 @@ Do not download large RoboDojo assets until the camera probe works.
 | [`reports/`](reports/h200-nvl-580.196.07/README.md) | Curated, non-identifying validation evidence |
 | [`tools/`](tools/export_report.py) | Allowlisted report export and publication checks |
 | [`tests/`](tests/test_script_invariants.py) | CPU-side behavioral tests and the real GPU camera probe |
+
+For normal setup, follow **Start here** and the linked guides; the scripts consume
+the configuration and package locks. The skill is an agent-facing entry point.
+Tests, publication tools and report JSON files mainly support maintenance and
+review of validation claims; users do not need to read each one to install the
+stack. The report's [file guide](reports/h200-nvl-580.196.07/README.md#report-files)
+explains the original result, public-script recheck and runtime fingerprint.
 
 ## Use the agent skill
 

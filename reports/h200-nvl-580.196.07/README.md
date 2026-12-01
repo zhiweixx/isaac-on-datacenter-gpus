@@ -10,6 +10,36 @@ The [structured report](report.json) was generated using
 included there, while the complete validated package pins are in
 [`locks/`](../../locks/isaac-robodojo.txt).
 
+## Report files
+
+These files preserve evidence; they are not additional installation steps.
+
+| File | Question it answers |
+|---|---|
+| This README | What passed, what the result means, and what remains unvalidated |
+| [`report.json`](report.json) | What happened in the original H200 validation run |
+| [`public-script-recheck.json`](public-script-recheck.json) | Did the refactored public scripts pass a later runtime recheck on the provisioned node? |
+| [`recipe-fingerprint.json`](recipe-fingerprint.json) | Exactly which runtime script, configuration, lock and probe contents were used for that recheck? |
+| [`camera-before.png`](camera-before.png), [`camera-after.png`](camera-after.png) | What the synthetic camera saw before and after camera movement |
+
+The fingerprint contains SHA-256 hashes of public repository files. It is a
+**recipe-content fingerprint**, not a machine identifier, credential or GPU UUID.
+It connects the recheck to a specific set of runtime files even when documentation
+or CI changes later. Its stated scope excludes documentation and CI tooling.
+
+The two JSON reports describe separate runs. The recheck used already-installed
+environments and assets; it is not evidence of another clean installation. Keeping
+the result and its file hashes separate is an organizational choice, not a runtime
+requirement. Readers can start with this README and consult the JSON for exact
+measurements and provenance.
+
+Treat these records as historical evidence. Documentation-only edits do not require
+new runtime hashes. If runtime files change, do not simply refresh the fingerprint
+to imply the new code was tested: retain the original record and publish a fresh
+validation result when the changed recipe has actually been exercised.
+
+## Observed results
+
 | Check | Observed result |
 |---|---|
 | Original host-provided graphics stack | Passed RGB/depth and GPU physics |

@@ -29,6 +29,7 @@ the **companion checkout**, not this installed skill folder.
 |---|---|
 | Select a hardware/software path | `configs/hardware-matrix.json`, `docs/requirements.md` |
 | Provision an authorized container | `docs/deployment.md`, `docs/installation.md` |
+| Plan reuse across Slurm or other scheduled allocations | `docs/deployment.md` → Shared compute clusters |
 | Diagnose or restore graphics libraries | `docs/graphics-method.md` |
 | Install RoboDojo or check an episode | `docs/robodojo.md` |
 | Investigate a failed stage | `docs/troubleshooting.md` |
@@ -93,6 +94,17 @@ and establish a compatible stack before downloading large benchmark assets.
 Reuse prior authorization; do not add repeated approval questions for work already
 requested. If a required next action is outside the authorized scope, explain that
 specific requirement and continue independent preparation.
+
+## Scheduled cluster allocations
+
+For Slurm or a similar scheduler, follow the companion deployment guide's general
+lifecycle: **Allocate nodes → check drivers → mount existing software/libraries
+→ restart workers → resume checkpoint.** Prepare reusable dependencies, assets and
+driver-matched graphics bundles on persistent storage; keep mutable caches and
+results scoped to the job/node. Respect allocated GPU visibility and the site's
+container permissions. Distinguish application checkpoint/resume from restarting
+processes and from setup validation. Do not claim that the current scripts provide
+a validated scheduler adapter or can prepare everything on a GPU-less login node.
 
 ## Interpret the result correctly
 
