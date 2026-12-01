@@ -106,26 +106,89 @@ around that image.
 
 ## Shared compute clusters
 
-Use the site's approved scheduler and GPU container runtime. This project does
-not supply an independently validated Slurm/Apptainer/Kubernetes adapter.
+For Slurm and similar schedulers, use this general lifecycle:
 
-Before adapting the recipe, establish:
+**Allocate nodes → check drivers → mount existing software/libraries → restart
+workers → resume checkpoint.**
 
-1. Which CPU architecture, GPU allocation, driver and container OS the job sees.
-2. How the site exposes GPU devices and userspace graphics libraries to containers.
-3. Whether a prebuilt image is required because runtime container-root is unavailable.
-4. A sufficiently large writable work/cache location and permitted network access.
-5. How the job's CUDA device visibility maps to Vulkan's device selection.
+An allocation ending does not require rebuilding the software. Separate reusable
+installation files from the processes and temporary state of each job. Use the
+site's approved scheduler, storage and GPU container runtime. This is planning
+guidance, not an independently validated Slurm/Apptainer/Kubernetes adapter.
 
-If runtime package installation is disallowed, build the permitted userspace image
-outside the job and retain the same pins. Run read-only preflight and the camera
-probe in the allocated job before a benchmark. The system-library installation
-script's container/root guards are intentional; do not bypass them to modify a
-shared host. A private loader-prefix test can help diagnose graphics libraries,
-but still depends on GPU access and compatible supporting data.
+### Prepare reusable files once
+
+Keep a pinned container image, source checkouts, Python dependencies, benchmark
+assets and extracted graphics bundles on persistent storage visible to the jobs.
+Organize graphics bundles by CPU architecture and exact **compute-node kernel
+driver version**, not the login node's driver or the container's CUDA toolkit.
+Prepare a new matching bundle when that driver changes; do not replace the
+administrator-managed host driver.
+
+Login, build or transfer nodes can prepare files where site policy permits.
+Use the appropriate allocated resources for heavy builds. Installing packages
+into a login node's system directories does not install them on compute nodes.
+If jobs lack container-root access, prepare the permitted userspace image before
+launching them instead of running the package installer in every allocation.
+
+The current extraction entry point discovers the driver with `nvidia-smi`, and
+runtime installation performs GPU preflight. GPU-less preparation therefore
+needs a separate build workflow or a short preparation allocation; an explicit
+driver-version override is not currently implemented. Do not bypass the
+container/root guards to install packages on a shared host.
+
+### Initialize each allocation
+
+1. **Check every allocated node.** Record its architecture, allocated GPUs, MIG
+   state, loaded driver and container OS. Select the matching cached graphics
+   bundle and confirm that the intended software stack is compatible.
+2. **Preserve scheduler device restrictions.** Resolve CUDA and Vulkan device
+   selection from the job's allocation. Some current wrappers default to NVML
+   GPU index zero and replace `CUDA_VISIBLE_DEVICES`; a cluster launcher must
+   choose the allocated device explicitly rather than assuming that default is
+   valid on every node. Do not broaden visibility beyond the allocation.
+3. **Mount existing software and libraries.** Use stable paths inside the
+   container for dependencies and assets. Bind the GPU devices and required
+   graphics libraries/data, then select one matching Vulkan ICD. Apptainer's
+   `--nv` supplies basic CUDA support; do not assume it supplies every Vulkan or
+   OptiX dependency. See the [graphics-method guide](graphics-method.md).
+4. **Separate mutable state.** Keep caches, temporary files, generated settings,
+   logs and result labels unique to the job/node or explicitly coordinate their
+   writers. Shared dependencies and assets can remain read-only. Node-local
+   copies and shader caches may need staging or warming again, but the complete
+   software stack should not need downloading and installing again.
+5. **Restart workers and validate access.** Recreate application services using
+   the current allocation's node addresses. Run read-only preflight and an
+   appropriately scoped camera check before the requested workload.
+
+The private-prefix helper currently creates SONAME links and rewrites a private
+ICD in its staging directory on each invocation. To use a prepared read-only
+bundle, an adapted launcher must set the verified loader/ICD paths directly
+without invoking that helper. Otherwise, use a writable job-local copy. Do not
+run concurrent writers against one shared staging directory. A rootless container
+launch must also provide supporting data at the paths the driver expects; the
+private library directory alone is not a complete runtime adapter.
+
+### Resume application state
+
+Save completed results and application checkpoints to persistent storage
+periodically and before the allocation ends. The application's checkpoint may
+need model, optimizer, scheduler, random-number and data/progress state. Requeue
+or resubmission starts the batch script again; it does not preserve live process
+or GPU memory. Relaunch the workers and use the application's supported resume
+mechanism. Unfinished simulator episodes may need restarting unless their state
+is explicitly recoverable.
+
+Checkpoint format and scheduler signal handling belong to the application and
+site-specific launcher, not this setup skill. Follow the site's submission and
+requeue policies when arranging the next allocation.
 
 Only the job processes created for a test should be cleaned up. Do not use broad
 process-name kills that can terminate another user's job or an unrelated session.
+
+References: [Slurm batch jobs and requeue behavior](https://slurm.schedmd.com/sbatch.html),
+[Apptainer GPU support](https://apptainer.org/docs/user/latest/gpu.html), and
+[Apptainer bind paths](https://apptainer.org/docs/user/latest/bind_paths_and_mounts.html).
 
 ## Experimental Blackwell and ARM platforms
 
