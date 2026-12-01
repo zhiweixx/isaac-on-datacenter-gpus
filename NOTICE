@@ -1,0 +1,18 @@
+Isaac on data-center GPUs
+Copyright 2026 isaac-on-datacenter-gpus contributors
+
+This repository documents and packages a community-tested installation workflow.
+It is not an NVIDIA product or an official hardware-support statement.
+
+The userspace graphics-library extraction approach is informed by PEAR:
+https://github.com/mit-han-lab/pear
+Reference revision: b8dbee647068c3e5bfec389e7236d0b29174e6ef
+PEAR is distributed under Apache-2.0. Its contributors retain their copyrights.
+
+The workflow downloads and uses NVIDIA CUDA/Isaac Sim, RoboDojo, IsaacLab,
+cuRobo, XPolicyLab, uv, and other dependencies under their respective licenses.
+Links and exact source revisions are recorded in configs and documentation.
+Those projects' binaries, benchmark assets and model weights are not included.
+
+The public synthetic-scene images were generated from simple primitives during
+validation. Raw run logs, robot-asset videos and machine identifiers are excluded.

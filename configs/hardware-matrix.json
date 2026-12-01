@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "validation_scope": "One empirical H200 NVL run; this is not NVIDIA's official support matrix.",
+  "runnable_stack": "isaac51-robodojo-hopper",
+  "profiles": [
+    {"gpu": "H200 NVL", "compute_capability": "9.0", "status": "validated", "cpu_architecture": "x86_64", "os": "Ubuntu 22.04.5 container", "driver": "580.196.07", "mig": "disabled", "stack": "isaac51-robodojo-hopper", "evidence": "reports/h200-nvl-580.196.07/report.json"},
+    {"gpu": "H200 (other variants)", "compute_capability": "9.0", "status": "unvalidated", "cpu_architecture": "check independently", "stack": "Hopper x86_64 candidate only"},
+    {"gpu": "H100", "compute_capability": "9.0", "status": "experimental", "cpu_architecture": "x86_64 candidate", "stack": "isaac51-robodojo-hopper", "note": "Same compute capability does not prove identical graphics behavior. Run camera validation before assets."},
+    {"gpu": "B200 / GB200", "compute_capability": "10.0", "status": "unvalidated", "cpu_architecture": "B200 and Grace systems must be checked separately", "stack": null, "note": "No ready-to-run validated stack in this repository; verify CUDA, PyTorch, Isaac, driver and CPU-architecture compatibility first."},
+    {"gpu": "B300 / GB300", "compute_capability": "10.3", "status": "unvalidated", "cpu_architecture": "B300 and Grace systems must be checked separately", "stack": null, "note": "Do not reuse the Hopper CUDA 12.8 build target or x86_64 driver package blindly."}
+  ],
+  "sources": [
+    "https://developer.nvidia.com/cuda/gpus",
+    "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html"
+  ]
+}

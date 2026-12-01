@@ -1,0 +1,17 @@
+annotated-types==0.8.0
+h5py==3.16.0
+msgpack==1.2.4
+msgpack-numpy==0.4.8
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+packaging==26.4
+pillow==13.0.0
+pip==26.3
+pydantic==2.14.4
+pydantic-core==2.50.5
+pyyaml==6.0.4
+setuptools==84.2.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+websockets==17.4
+wheel==0.48.0

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Isaac Data-Center Setup"
+  short_description: "Set up and validate Isaac Sim on compute GPUs"
+  default_prompt: "Use $isaac-datacenter-setup to inspect my GPU node, choose an Isaac Sim and RoboDojo setup path, and validate rendering without replacing the host driver."

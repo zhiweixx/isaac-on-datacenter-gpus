@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Runtime scripts, configuration, locks and camera probe used for the public-script recheck; documentation and CI tooling are excluded.",
+  "files": {
+    "configs/hardware-matrix.json": "638d74662f3c64aca12eeeaca972d2af37d492c669688eb22d46db65f3747451",
+    "configs/isaac51-robodojo.env": "a654013da3615e895b9135232ccdd6d7023053eba6ff769a54e3866606cecdf5",
+    "configs/runtime.env.example": "c0b286bd9b45c27db13155d8f7603f8c628cb0e8642f82b19d0a112d496d5e22",
+    "locks/demo-policy.txt": "588e7177a8bbc03c14e42db086899e762afdbe5fc3909fb2eda558db8d615d9c",
+    "locks/isaac-robodojo.txt": "41cff5e00b18a547d236dcf8578549f4a18f4a0d8ff032d73980f1185380c115",
+    "scripts/00_inspect.sh": "65816006fd1b69616ebd8f472f83fa6885b417d84713da4be46e0d035587cadf",
+    "scripts/01_graphics_userspace.sh": "6138142ea6a5f091d1ab09980c18ab8ef9367647910b54f54104176572faf752",
+    "scripts/02_isaac_runtime.sh": "fdb3dfe372ef505c42e7bc602aa16db9e965c005c97abd6b0234ded9677b4410",
+    "scripts/03_robodojo.sh": "608799fda5c5fcbe340e4173a00b77b8e0f3a0b2d878e3ac0f0a2c4dd052074d",
+    "scripts/04_isaac_smoke.sh": "be108fb53235d8cf10e038625c6928a08b23fad328f5c4bfd1e29431682edb73",
+    "scripts/05_extracted_graphics_smoke.sh": "3f4fa3d94a3f42c96155fd7b85933b5892ac3d9cf6ffa746c649ba793cd25f27",
+    "scripts/lib/camera_evidence.py": "12f7fa982f55c990e51b0229716d81ede9ae591e743c9bbcb4c3bf1874edfd53",
+    "scripts/lib/common.sh": "12adc6dcf8ce77f977a93998c86d3ebb4e70456abcd5bc87e65628ebf1e3fbd3",
+    "scripts/lib/graphics.py": "95dd969d5a618cbba1369124674242dd75b481c760f4c52c538b87ea17742678",
+    "scripts/lib/pinned_checkout.py": "982c58d97151e6feec544d0b116842249f0a9ecbceb4bd96d7eb3f50d92a2706",
+    "scripts/preflight.py": "ef6494c882373ff996091f3be8457402c6ffc45d3a735331704aa13020845391",
+    "tests/isaac_camera_smoke.py": "948b2cd86e8b92a3d2f1eb318fb7a22388fb4b1c58caab1e4e76bb58d43de302"
+  }
+}

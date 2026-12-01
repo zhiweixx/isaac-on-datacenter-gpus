@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-01",
+  "environment": {
+    "gpu_model": "NVIDIA H200 NVL",
+    "driver_version": "580.196.07",
+    "cpu_arch": "x86_64",
+    "container_os": "ubuntu22.04",
+    "mig_mode": "disabled"
+  },
+  "source_pins": {
+    "robodojo": "c3af1ac6ad7302c0c09d17f4b050fd3a5c68c921",
+    "isaaclab": "afca7b09d60d8beb9c1cb28b43066499940b969b",
+    "curobo": "d17b54ce32cba095c0b000c4c58777075d11de0e",
+    "xpolicylab": "5d0be1499634d3176258c8f2e31f5fe816497b0a",
+    "assets": "35ab585879d4fa4349b752923c2575ae8e4be599",
+    "pear": "b8dbee647068c3e5bfec389e7236d0b29174e6ef"
+  },
+  "isaac_original": {
+    "status": "pass",
+    "checks": {
+      "cube_fell_and_settled": true,
+      "camera_a_nonblank_rgb": true,
+      "camera_a_metric_depth": true,
+      "camera_b_nonblank_rgb": true,
+      "camera_b_metric_depth": true,
+      "fresh_rgb_after_camera_motion": true,
+      "fresh_depth_after_camera_motion": true,
+      "gpu_dynamics_enabled": true
+    },
+    "resolution": [
+      320,
+      240
+    ],
+    "gpu_dynamics_enabled": true,
+    "python_version": "3.11.17",
+    "isaac_sim_version": "5.1.0.0",
+    "elapsed_seconds_including_startup": 12.119,
+    "cube_drop_m": 1.0500000417232513,
+    "simulated_seconds": 1.5,
+    "camera_height_change_m": -0.5,
+    "depth_median_drop_m": 0.5,
+    "changed_pixel_fraction": 0.09466145833333334,
+    "loaded_graphics_library_basenames": [
+      "libEGL_nvidia.so.580.196.07",
+      "libGLX_nvidia.so.580.196.07",
+      "libnvidia-eglcore.so.580.196.07",
+      "libnvidia-glcore.so.580.196.07",
+      "libnvidia-rtcore.so.580.196.07",
+      "libnvoptix.so.580.196.07"
+    ]
+  },
+  "isaac_extracted": {
+    "status": "pass",
+    "checks": {
+      "cube_fell_and_settled": true,
+      "camera_a_nonblank_rgb": true,
+      "camera_a_metric_depth": true,
+      "camera_b_nonblank_rgb": true,
+      "camera_b_metric_depth": true,
+      "fresh_rgb_after_camera_motion": true,
+      "fresh_depth_after_camera_motion": true,
+      "gpu_dynamics_enabled": true,
+      "extracted_graphics_libraries_used": true
+    },
+    "resolution": [
+      320,
+      240
+    ],
+    "gpu_dynamics_enabled": true,
+    "python_version": "3.11.17",
+    "isaac_sim_version": "5.1.0.0",
+    "elapsed_seconds_including_startup": 11.822,
+    "cube_drop_m": 1.0500000417232513,
+    "simulated_seconds": 1.5,
+    "camera_height_change_m": -0.5,
+    "depth_median_drop_m": 0.5,
+    "changed_pixel_fraction": 0.09502604166666667,
+    "loaded_graphics_library_basenames": [
+      "libEGL_nvidia.so.580.196.07",
+      "libGLX_nvidia.so.580.196.07",
+      "libnvidia-eglcore.so.580.196.07",
+      "libnvidia-glcore.so.580.196.07",
+      "libnvidia-rtcore.so.580.196.07",
+      "libnvoptix.so.580.196.07"
+    ]
+  },
+  "robodojo": {
+    "status": "pass",
+    "completed_episodes": 1,
+    "policy": "official_fixed_action_demo",
+    "external_model_api_used": false,
+    "fixed_action_responses": 400,
+    "observations_received": 800,
+    "maximum_observed_step": 800,
+    "episode_step_limit": 800,
+    "task_success_rate": 0.0,
+    "task_score": 0.0,
+    "cameras": [
+      {
+        "camera": "head",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "spatial_std": 55.73320639115352
+      },
+      {
+        "camera": "left_wrist",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "spatial_std": 54.68763059062044
+      },
+      {
+        "camera": "right_wrist",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "spatial_std": 54.528390872386915
+      }
+    ],
+    "required_camera_set_complete": true,
+    "interpretation": "Infrastructure smoke test; not a learned-policy capability evaluation."
+  },
+  "publication_note": "Allowlisted summary only. Raw logs, paths, endpoints, GPU UUIDs, process IDs and environment variables are excluded."
+}
